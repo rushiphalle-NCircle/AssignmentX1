@@ -1,0 +1,67 @@
+﻿<Window x:Class="AssignmentX1.WPF.Views.MyView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:conv="clr-namespace:AssignmentX1.WPF.Converters"
+        xmlns:models="clr-namespace:AssignmentX1.WPF.Models"
+        mc:Ignorable="d"
+        d:DesignHeight="450" d:DesignWidth="600"
+        Title="Create Views">
+
+    <Window.Resources>
+        <conv:EnumEqualsConverter x:Key="EnumEqualsConverter" />
+    </Window.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Radios -->
+            <RowDefinition Height="*"/>
+            <!-- Levels list -->
+            <RowDefinition Height="Auto"/>
+            <!-- Button -->
+        </Grid.RowDefinitions>
+
+        <!-- Radio buttons -->
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,8" Grid.Row="0">
+            <RadioButton Content="Floor Plan"
+                         GroupName="PlanType"
+                         IsChecked="{Binding SelectedPlan,
+                                             Mode=TwoWay,
+                                             UpdateSourceTrigger=PropertyChanged,
+                                             Converter={StaticResource EnumEqualsConverter},
+                                             ConverterParameter={x:Static models:MyRadioModel+Plans.FLOORPLAN}}"/>
+            <RadioButton Content="Ceiling Plan"
+                         Margin="16,0,0,0"
+                         GroupName="PlanType"
+                         IsChecked="{Binding SelectedPlan,
+                                             Mode=TwoWay,
+                                             UpdateSourceTrigger=PropertyChanged,
+                                             Converter={StaticResource EnumEqualsConverter},
+                                             ConverterParameter={x:Static models:MyRadioModel+Plans.CEILINGPLAN}}"/>
+        </StackPanel>
+
+        <!-- Levels list -->
+        <ListView Grid.Row="1"
+                  ItemsSource="{Binding Levels}"
+                  BorderThickness="1"
+                  BorderBrush="{DynamicResource {x:Static SystemColors.ActiveBorderBrushKey}}">
+            <ListView.ItemTemplate>
+                <DataTemplate DataType="{x:Type models:MyModel}">
+                    <StackPanel Orientation="Horizontal" Margin="4">
+                        <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" Margin="0,0,8,0"/>
+                        <TextBlock Text="{Binding Name}"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <!-- Create button -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Create Views"
+                    Padding="12,6"
+                    Command="{Binding CreateViewCommand}"/>
+        </StackPanel>
+    </Grid>
+</Window>
